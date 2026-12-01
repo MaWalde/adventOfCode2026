@@ -1,0 +1,5 @@
+apiVersion: v2
+name: advent-of-code-day01
+description: AoC by helm, day 1
+type: application
+version: 0.1.0

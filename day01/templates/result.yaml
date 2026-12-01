@@ -1,0 +1,29 @@
+{{- $lines := .Files.Lines "input.txt" -}}
+
+{{- $counts := include "aoc.day01.countIDs" $lines | mustFromJson -}}
+
+{{- $top := include "aoc.day01.selectIDs" (dict
+  "counts" $counts
+  "mode" "max"
+  "limit" 3
+) | mustFromJson -}}
+
+{{- $bottom := include "aoc.day01.selectIDs" (dict
+  "counts" $counts
+  "mode" "min"
+  "limit" 3
+) | mustFromJson -}}
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aoc-day01-result
+data:
+  counts: |-
+    {{- toYaml $counts | nindent 4 }}
+  top3: |-
+    {{- toYaml $top.ids | nindent 4 }}
+  result: {{ $top.product | quote }}
+  bottom3: |-
+    {{- toYaml $bottom.ids | nindent 4 }}
+  result2: {{ $bottom.product | quote }}

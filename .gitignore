@@ -1,0 +1,20 @@
+# Advent of Code personal puzzle inputs
+**/input.txt
+**/input_*.txt
+
+# Credentials
+.env
+.env.*
+.session
+
+# Generated Helm output
+**/rendered.yaml
+*.tgz
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
