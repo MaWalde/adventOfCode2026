@@ -1,0 +1,5 @@
+apiVersion: v2
+name: day02
+description: "Advent of Code - Day 2: Fulminating Farmland"
+type: application
+version: 0.1.0

@@ -1,0 +1,30 @@
+{{- $inputFile := .Values.inputFile | default "input.txt" }}
+{{- $instructions := .Files.Get $inputFile | trim | splitList "" }}
+
+{{- $pattern := "roygbv" }}
+{{- $cycleLength := len $pattern }}
+{{- $colors := dict }}
+
+{{- range $index, $color := splitList "" $pattern }}
+  {{- $_ := set $colors $color $index }}
+{{- end }}
+
+{{- $currentPosition := 0 }}
+{{- $wrapCount := 0 }}
+{{- $maxOffset := 0 }}
+
+{{- range $instructions }}
+  {{- $targetPosition := get $colors . }}
+
+  {{- if le $targetPosition $currentPosition }}
+    {{- $wrapCount = add $wrapCount 1 }}
+  {{- end }}
+
+  {{- $offset := mod (sub $cycleLength $targetPosition) $cycleLength }}
+  {{- $maxOffset = max $maxOffset $offset }}
+
+  {{- $currentPosition = $targetPosition }}
+{{- end }}
+
+part1: {{ add (mul $wrapCount $cycleLength) $currentPosition }}
+part2: {{ sub (mul (len $instructions) $cycleLength) $maxOffset }}
