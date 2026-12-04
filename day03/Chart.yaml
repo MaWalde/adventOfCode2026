@@ -1,0 +1,11 @@
+apiVersion: v2
+name: day03
+description: "Advent of Code - Day 3: Foggy Forest"
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+
+dependencies:
+  - name: aoc-common
+    version: "0.1.0"
+    repository: "file://../aoc-common"

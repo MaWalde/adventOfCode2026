@@ -1,0 +1,25 @@
+{{- $lines := include "aoc.input.readLines" (dict
+  "files" .Files
+  "path" .Values.inputFile
+) | mustFromJson }}
+
+{{- $forest := dict }}
+
+{{- $_ := include "day03.parseForest" (dict
+  "lines" $lines
+  "out" $forest
+) }}
+
+{{- $result := include "day03.countSquares" $forest | mustFromJson }}
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: day03-result
+data:
+  height: {{ $forest.height | quote }}
+  width: {{ $forest.width | quote }}
+  totalPositions: {{ mul $forest.height $forest.width | quote }}
+  treeCount: {{ $forest.treeCount | quote }}
+  part1: {{ $result.part1 | int | quote }}
+  part2: {{ $result.part2 | int | quote }}

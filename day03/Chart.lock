@@ -1,0 +1,6 @@
+dependencies:
+- name: aoc-common
+  repository: file://../aoc-common
+  version: 0.1.0
+digest: sha256:b671a0a81a927c7db91f3d30229be668399b6a244ab513326b66ab51319052df
+generated: "2026-12-04T08:56:02.2275558+01:00"
